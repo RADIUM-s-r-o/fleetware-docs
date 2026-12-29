@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+	<head>
+		<base target="_blank" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<link href="css/printed.css" media="all" rel="StyleSheet" type="text/css" />
+		<link href="de_style.css" media="all" rel="StyleSheet" type="text/css" />
+		<meta name="generator" content="www.DrExplain.com" />
+				<title>11.46.3.1 Import POI</title>
+	</head>
+	<body>
+		<table class="pagetable">
+			<tr class="page" style="border-color: #ffffff;">
+				<td class="page_area" style="border-color: #ffffff; width: 100%;"><div class="description_on_page"><div class="p h1 de_026A006CB7"><div class="ic"><h1>11.46.3.1 Import POI</h1></div></div>
+<div class="p">&#160;</div>
+<div class="p">Funkcionalita, která umožňuje naimportovat POI v pevně dané struktuře<h2> </h2>ze souboru *.csv.</div>
+<div class="p">&#160;</div>
+<div class="p"><img  alt="" style="border: solid 0 #000000; width: 1177px; height: 574px;  " width="1177" height="574" class="de_custom_img de_78924636B9" src="drex_import_poi_custom.png" data-full-src="drex_import_poi_custom.png" data-full-width="1177" data-full-height="574" /></div>
+<div class="p">&#160;</div>
+<div class="p">Povinné položky</div>
+<ul class="de_list"><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-0;">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>External ID – varchar(50)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Název – varchar(200)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Souřadnice: X (Lat), Y (Lon) - WGS-84 ve stupních (desetinné číslo, oddělovač desetinných míst tečka)</div>
+</li></ul><div class="p">&#160;</div>
+<div class="p">Ostatní (nepovinné) položky</div>
+<ul class="de_list"><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1;">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Kód – varchar(40)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Číslo – int</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Obec – varchar(150)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Ulice – varchar(150)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Číslo popisné – varchar(20)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Číslo orientační – varchar(20)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>PSČ – varchar(20)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Okres (RUIAN kód) </div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Kontakt – varchar(2000)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Popis – varchar(2000)</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Poznámky – varchar(2000)</div>
+</li></ul><div class="p">&#160;</div>
+<div class="p">Pevný formát:</div>
+<ul class="de_list"><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-2" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-2;">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>vždy 15 sloupečků</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-2" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>oddělovač – středník</div>
+</li><li class="list-element list-counter-383fd403-1d79-459f-b76a-de52d0fa987a-2" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_D8C83D7059"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>formát souřadnic – WGS-84 ve stupních (desetinné číslo, oddělovač desetinných míst tečka)</div>
+</li></ul><div class="p">&#160;</div>
+<div class="p h2"><h2>Příklad souboru</h2></div>
+<div class="p"><img  alt="" style="border: solid 0 #000000; width: 1083px; height: 275px;  " width="1083" height="275" class="de_custom_img de_78924636B9" src="drex_import_poi_custom_2.png" data-full-src="drex_import_poi_custom_2.png" data-full-width="1083" data-full-height="275" /></div>
+</div>				</td>
+			</tr>
+		</table>
+	</body>
+</html>
