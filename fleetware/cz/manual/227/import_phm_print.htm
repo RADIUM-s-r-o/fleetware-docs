@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+	<head>
+		<base target="_blank" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<link href="css/printed.css" media="all" rel="StyleSheet" type="text/css" />
+		<link href="de_style.css" media="all" rel="StyleSheet" type="text/css" />
+		<meta name="generator" content="www.DrExplain.com" />
+				<title>7.2 Import PHM</title>
+	</head>
+	<body>
+		<table class="pagetable">
+			<tr class="page" style="border-color: #ffffff;">
+				<td class="page_area" style="border-color: #ffffff; width: 100%;"><div class="description_on_page"><div class="p h1 de_6AF6DD6F29"><div class="ic"><h1>7.2 Import PHM</h1></div></div>
+<div class="p de_6AF6DD6F29">&#160;</div>
+<div class="p de_6AF6DD6F29">Modul slouží k ukládání nákupů do databáze z importních souborů od dodavatelů. Zpracovávány jsou soubory obsahující nákupy pohonných hmot a ostatní nákupy na čerpacích stanicích.</div>
+<div class="p de_6AF6DD6F29">Výchozím zobrazením pohledu je seznam, ve kterém je možné začít či pokračovat ve zpracovávání stávajících souborů, nahrát nový soubor, nebo soubory mazat.</div>
+<div class="p de_AAA30AEB1C">&#160;</div>
+<div class="p de_6AF6DD6F29">V seznamu se pro každý soubor zobrazují následující informace: název souboru, stav zpracování, počet a procenta zapsaných nákupů, datum prvního nákupu, datum posledního nákupu, datum a čas nahrání souboru, jméno uživatele, který provedl nahrání a název šablony.</div>
+<div class="p de_6AF6DD6F29"> </div>
+<div class="p de_6AF6DD6F29"><img  alt="" style="border: solid 0 #000000; width: 1269px; height: 222px;  " width="1269" height="222" class="de_custom_img de_78924636B9" src="drex_import_phm_custom.png" data-full-src="drex_import_phm_custom.png" data-full-width="1652" data-full-height="291" /></div>
+<div class="p de_6AF6DD6F29"> </div>
+<div class="p de_6AF6DD6F29">Po smazání nákupu se v importním souboru nastaví stav nákupu na &quot;Nepracovaný&quot; a stav importního souboru se změní na &quot;Částečně zpracovaný&quot;. Do stavu nákupu je následně doplněna informace &quot;Nákup byl po zápisu smazán&quot;.</div>
+<div class="p de_6AF6DD6F29">Formulář pro import souboru se otevírá přes tlačítko &quot;Nahrát&quot; <img  alt="" style="border: solid 0 #000000; width: 35px; height: 36px;  " width="35" height="36" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_2.png"/> v nástrojové liště. Po výběru souboru, určení šablony a potvrzení je zobrazen indikátor průběhu nahrávání na server. Po uložení souboru proběhne na pozadí příprava dat dle vybrané šablony.</div>
+<div class="p de_6AF6DD6F29"><img  alt="" style="border: solid 0 #000000; width: 384px; height: 271px;  " width="384" height="271" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_3.png" data-full-src="drex_import_phm_custom_3.png" data-full-width="487" data-full-height="343" /> </div>
+<div class="p de_6AF6DD6F29"><span class="de_FA021CA4E5"><img  alt="" style="border: solid 0 #000000; width: 29px; height: 23px;  " width="29" height="23" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_4.png"/></span> V importu PHM nelze nahrát dva identické soubory.</div>
+<div class="p de_6AF6DD6F29"> </div>
+<div class="p de_6AF6DD6F29">Po nahrání souboru a dokončení jeho čtení, je zobrazena informační zpráva v pravém horním rohu aplikace. Pokud čtení souboru proběhlo v pořádku, je možné zahájit zpracování. V opačném případě je uživatel informován, že čtení souboru selhalo.</div>
+<div class="p de_6AF6DD6F29">Import probíhá asynchronně, kdy o samotném průběhu zpracovávání je uživatel vizuálně informován. Po dokončení zpracování je uživateli, který spustil zpracování zobrazena notifikace.</div>
+<div class="p de_6AF6DD6F29"> </div>
+<div class="p de_6AF6DD6F29"><img  alt="" style="border: solid 0 #000000; width: 326px; height: 123px;  " width="326" height="123" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_5.png" data-full-src="drex_import_phm_custom_5.png" data-full-width="326" data-full-height="123" />&#160; &#160; &#160; &#160; <img  alt="" style="border: solid 0 #000000; width: 326px; height: 123px;  " width="326" height="123" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_6.png" data-full-src="drex_import_phm_custom_6.png" data-full-width="326" data-full-height="123" /></div>
+<div class="p de_6AF6DD6F29"> </div>
+<div class="p de_6AF6DD6F29"><strong>Stavy souborů:</strong></div>
+<ul class="de_list"><li class="list-element list-counter-56dfb2e7-6722-4fc0-bb09-0909042317b2-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-56dfb2e7-6722-4fc0-bb09-0909042317b2-0;">
+<div class="p de_E8A5F212CE"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;min-width: 24px;"></div>Probíhá čtení – Soubor je nahraný do databáze, ale čeká se na dokončení čtení souboru.</div>
+</li><li class="list-element list-counter-56dfb2e7-6722-4fc0-bb09-0909042317b2-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_E8A5F212CE"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;min-width: 24px;"></div>Nezpracovaný – Úspěšně proběhlo čtení souboru. Soubor zatím neobsahuje ani jeden záznam, který už byl zapsaný jako nákup.</div>
+</li><li class="list-element list-counter-56dfb2e7-6722-4fc0-bb09-0909042317b2-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_E8A5F212CE"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;min-width: 24px;"></div>Částečně zpracovaný – Soubor obsahuje alespoň jeden záznam, který už byl zapsaný jako nákup, a současně alespoň jeden záznam, který ještě nebyl zapsaný.</div>
+</li><li class="list-element list-counter-56dfb2e7-6722-4fc0-bb09-0909042317b2-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_E8A5F212CE"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;min-width: 24px;"></div>Zpracovaný – Soubor obsahuje pouze záznamy, které již byly zapsané jako nákup, žádný nákup není nezapsaný.</div>
+</li><li class="list-element list-counter-56dfb2e7-6722-4fc0-bb09-0909042317b2-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_E8A5F212CE"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;min-width: 24px;"></div>Chyba čtení – Soubor se nepodařilo přečíst (zvolena nesprávná šablona, chybný soubor).</div>
+</li></ul><div class="p de_6AF6DD6F29">  </div>
+<div class="p de_6AF6DD6F29">Pro odstranění souboru vyberete řádek tabulky odpovídající danému záznamu a stisknete tlačítko &quot;Smazat&quot; <img  alt="" style="border: solid 0 #000000; width: 38px; height: 38px;  " width="38" height="38" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_7.png"/>. Mazat lze pouze soubory, které jsou ve stavu Nezpracovaný nebo Chyba čtení.</div>
+<div class="p de_6AF6DD6F29">&#160;</div>
+<div class="p h2"><h2>Stažení souboru PHM</h2></div>
+<div class="p">Stažení souboru PHM se provádí kliknutím na tlačítko pro stažení. Tato funkce je řízena právy uživatele.</div>
+<div class="p">&#160;</div>
+<div class="p"><h2><img  alt="" style="border: solid 0 #000000; width: 1200px; height: 213px;  " width="1200" height="213" class="de_custom_img de_78924636B9" src="drex_import_phm_custom_8.png" data-full-src="drex_import_phm_custom_8.png" data-full-width="1655" data-full-height="294" /></h2></div>
+</div>				</td>
+			</tr>
+		</table>
+	</body>
+</html>

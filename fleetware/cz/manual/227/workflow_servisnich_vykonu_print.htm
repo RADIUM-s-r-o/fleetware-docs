@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+	<head>
+		<base target="_blank" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<link href="css/printed.css" media="all" rel="StyleSheet" type="text/css" />
+		<link href="de_style.css" media="all" rel="StyleSheet" type="text/css" />
+		<meta name="generator" content="www.DrExplain.com" />
+				<title>9.3 Workflow servisn&#x00ED;ch v&#x00FD;kon&#x016F;</title>
+	</head>
+	<body>
+		<table class="pagetable">
+			<tr class="page" style="border-color: #ffffff;">
+				<td class="page_area" style="border-color: #ffffff; width: 100%;"><div class="description_on_page"><div class="p h1"><div class="ic"><h1>9.3 Workflow servisních výkonů</h1></div></div>
+<div class="p">&#160;</div>
+<div class="p h2"><h2>1. Naplánování Servisního výkonu (SV) přímo ze Servisního požadavku (SP)</h2></div>
+<div class="p">1. Uživatel založí SP</div>
+<div class="p">2. Uživatel označí SP a stiskne tlačítko &quot;Plánovat výkon&quot;</div>
+<ul class="de_list"><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-0" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-0;">
+<div class="p de_3308280385"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>je možné označit i více aktivních SP pro jedno vozidlo</div>
+<div class="p">3. Systém založí nový SV, který má napojení na všechny označené SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-1" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-1;">
+<div class="p de_3308280385"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>uživatel může následně přidat i další SP v editaci výkonu</div>
+<div class="p">4. Uživatel označí daný SV a stiskne tlačítko Dokončit</div>
+<div class="p">5. Systém otevře formulář pro dokončení SV</div>
+<div class="p">6. Uživatel potvrdí tlačítkem Dokončit</div>
+<div class="p">7. Systém dokončí propojené SP (přepnutí do stavu Dokončeno) a zároveň automaticky naplánuje nové SP, které vychází z nastavení Typu servisu</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-2" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-2;">
+<div class="p de_3308280385"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>kontrolována pravidla opakování a položka Následuje po, dle kterých je možno generovat nové SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-2" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_3308280385"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda pro dané vozidlo již neexistuje požadavek stejného typu, který není dokončený</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-3" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-3;">
+<div class="p de_CB37364400"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ano, nový požadavek stejného typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-2" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_3308280385"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda tyto typy jsou v přiřazeném servisním profilu daného vozidla</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-4" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-4;">
+<div class="p de_CB37364400"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ne, nový požadavek tohoto typu se nezakládá</div>
+<div class="p">8. Systém uživateli zobrazí hlášku, kde jsou vypsány všechny automaticky založené servisní požadavky</div>
+<div class="p">9. Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+<div class="p">&#160;</div>
+<div class="p de_3308280385"><img  alt="" style="border: solid 0 #000000; width: 221px; height: 540px;  " width="221" height="540" class="de_custom_img de_78924636B9" src="drex_workflow_servisnich_vykonu_custom.png" data-full-src="drex_workflow_servisnich_vykonu_custom.png" data-full-width="221" data-full-height="540" /></div>
+<div class="p">&#160;</div>
+</li></ul><div class="p h2"><h2>2. Naplánování pouze Servisního požadavku (SP)</h2></div>
+<div class="p">1. Uživatel založí SP</div>
+<div class="p">2. Uživatel označí SP a stiskne tlačítko &quot;Dokončit&quot;</div>
+<div class="p">3. Systém zobrazí potvrzovací dialog &quot;Opravdu si přejete dokončit vybranou položku?&quot;</div>
+<div class="p">4. Uživatel potvrdí tlačítkem Ano</div>
+<div class="p">5. Systém dokončí vybraný SP (přepnutí do stavu Dokončeno) a zároveň automaticky naplánuje nové SP, které vychází z nastavení Typu servisu</div>
+<ul class="de_list"><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-5" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-5;">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>kontrolována pravidla opakování a položka Následuje po, dle kterých je možno generovat nové SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-5" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda pro dané vozidlo již neexistuje požadavek stejného typu, který není dokončený</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-6" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-6;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ano, nový požadavek stejného typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-5" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda tyto typy jsou v přiřazeném servisním profilu daného vozidla</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-7" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-7;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ne, nový požadavek tohoto typu se nezakládá</div>
+<div class="p">6. Systém uživateli zobrazí hlášku, kde jsou vypsány všechny automaticky založené servisní požadavky</div>
+<div class="p de_3308280385"><img  alt="" style="border: solid 0 #000000; width: 205px; height: 386px;  " width="205" height="386" class="de_custom_img de_78924636B9" src="drex_workflow_servisnich_vykonu_custom_2.png" data-full-src="drex_workflow_servisnich_vykonu_custom_2.png" data-full-width="205" data-full-height="386" /></div>
+<div class="p de_3308280385">&#160;</div>
+</li></ul><div class="p h2"><h2>3. Naplánování pouze Servisního výkonu (SV)</h2></div>
+<div class="p">1. Uživatel založí SV</div>
+<div class="p">2. Uživatel označí daný SV a stiskne tlačítko Dokončit</div>
+<div class="p">3. Systém otevře formulář pro dokončení SV</div>
+<div class="p">4. Uživatel potvrdí tlačítkem Dokončit</div>
+<div class="p">5. Parametr Automatické plánování nastaven na &quot;true&quot; (defaultní hodnota je &quot;true&quot;)</div>
+<ul class="de_list"><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8;">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém automaticky naplánuje nové SP, které vychází z nastavení Typu servisu</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>kontrolována pravidla opakování a položka Následuje po, dle kterých je možno generovat nové SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda pro dané vozidlo již neexistuje požadavek stejného typu, který není dokončený</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-9" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-9;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ano, nový požadavek stejného typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda tyto typy jsou v přiřazeném servisním profilu daného vozidla</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-10" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-10;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ne, nový požadavek tohoto typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém uživateli zobrazí hlášku, kde jsou vypsány všechny automaticky založené servisní požadavky</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+<div class="p">6.   Parametr Automatické plánování nastaven na &quot;false&quot; </div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-8" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+</li></ul><div class="p de_B16B47FA60">&#160;</div>
+<div class="p de_3308280385"><span class="de_CC7DAF531E"><img  alt="" style="border: solid 0 #000000; width: 337px; height: 506px;  " width="337" height="506" class="de_custom_img de_78924636B9" src="drex_workflow_servisnich_vykonu_custom_3.png" data-full-src="drex_workflow_servisnich_vykonu_custom_3.png" data-full-width="465" data-full-height="697" /></span></div>
+<div class="p">&#160;</div>
+<div class="p h2"><h2>4. Servisní výkon (SV) bez vazby na Servisní požadavek</h2></div>
+<div class="p">1. Uživatel založí SP</div>
+<div class="p">2. Uživatel založí SV (bez vazby na SP)</div>
+<div class="p">3. Uživatel označí daný SV a stiskne tlačítko Dokončit</div>
+<div class="p">4. Systém otevře formulář pro dokončení SV</div>
+<div class="p">5. Uživatel potvrdí tlačítkem Dokončit</div>
+<div class="p"><span class="de_93FF4AA52C"><strong>6.  Systém nenalezl žádný SP stejného typu</strong></span></div>
+<ul class="de_list"><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11;">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>parametr Automatické plánování nastaven na &quot;true&quot;</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém automaticky naplánuje nové SP, které vychází z nastavení Typu servisu</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém uživateli zobrazí hlášku, kde jsou vypsány všechny automaticky založené servisní požadavky</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>kontrolována pravidla opakování a položka Následuje po, dle kterých je možno generovat nové SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda pro dané vozidlo již neexistuje požadavek stejného typu, který není dokončený</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-12" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-12;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ano, nový požadavek stejného typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda tyto typy jsou v přiřazeném servisním profilu daného vozidla</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-13" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-13;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ne, nový požadavek tohoto typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>parametr Automatické plánování nastaven na &quot;false&quot; </div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+<div class="p"><span class="de_93FF4AA52C"><strong>7.  Systém nalezl SP stejného typu</strong></span></div>
+<div class="p">8.  parametr Automatické plánování nastaven na &quot;true&quot;</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém automaticky propojí SP stejného typu k danému SV</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí propojené SP (přepnutí do stavu Dokončeno) a zároveň automaticky naplánuje nové SP, které vychází z nastavení Typu servisu</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>kontrolována pravidla opakování a položka Následuje po, dle kterých je možno generovat nové SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda pro dané vozidlo již neexistuje požadavek stejného typu, který není dokončený</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-14" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-14;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ano, nový požadavek stejného typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda tyto typy jsou v přiřazeném servisním profilu daného vozidla</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-15" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-15;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ne, nový požadavek tohoto typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém uživateli zobrazí hlášku, kde jsou vypsány všechny automaticky založené servisní požadavky</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+<div class="p">9.  parametr Automatické plánování nastaven na &quot;false&quot;  </div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Uživateli zobrazen rozhodovací dialog: Nalezeny servisní požadavky stejného typu, chcete je propojit a dokončit?</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Uživatel zvolí volbu Ne</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Uživatel zvolí volbu Ano</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém propojí SP stejného typu k danému SV</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí propojené SP (přepnutí do stavu Dokončeno) a zároveň automaticky naplánuje nové SP, které vychází z nastavení Typu servisu</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>kontrolována pravidla opakování a položka Následuje po, dle kterých je možno generovat nové SP</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda pro dané vozidlo již neexistuje požadavek stejného typu, který není dokončený</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-16" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-16;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ano, nový požadavek stejného typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>zároveň proběhne kontrola, zda tyto typy jsou v přiřazeném servisním profilu daného vozidla</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-17" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; counter-reset: list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-17;">
+<div class="p de_24E8384A3F"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>pokud ne, nový požadavek tohoto typu se nezakládá</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém uživateli zobrazí hlášku, kde jsou vypsány všechny automaticky založené servisní požadavky</div>
+</li><li class="list-element list-counter-72bf472f-e18a-4589-952a-f251ddd68e28-11" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; direction: ltr; ">
+<div class="p de_B16B47FA60"><div class="list-marker" style="color:#002953;font-size:12pt;font-family:&quot;Arial&quot;; display: inline-block; direction: ltr;"></div>Systém dokončí SV (přepnutí do stavu Dokončeno)</div>
+</li></ul><div class="p de_B16B47FA60">&#160;</div>
+<div class="p de_B16B47FA60"><img  alt="" style="border: solid 0 #000000; width: 506px; height: 861px;  " width="506" height="861" class="de_custom_img de_78924636B9" src="drex_workflow_servisnich_vykonu_custom_4.png" data-full-src="drex_workflow_servisnich_vykonu_custom_4.png" data-full-width="506" data-full-height="861" /></div>
+</div>				</td>
+			</tr>
+		</table>
+	</body>
+</html>
