@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <title>Přesměrování na dokumentaci...</title>
+  <script>
+    (function () {
+      const path = window.location.pathname; // např. /fleetware/sk/rn/228.html
+      const match = path.match(/^\/([^/]+)\/([^/]+)\/(rn|manual)\/[^/]+$/);
+
+      if (match) {
+        const [, app, lang, type] = match;
+        const allowedLangs = ['cs', 'sk', 'en'];
+        const targetLang = allowedLangs.includes(lang) ? lang : 'cs';
+        const ext = type === 'rn' ? 'html' : 'pdf';
+
+        if (!path.endsWith(`latest.${ext}`)) {
+          window.location.replace(`/${app}/${targetLang}/${type}/latest.${ext}`);
+          return;
+        }
+      }
+      window.location.replace('/');
+    })();
+  </script>
+</head>
+<body>
+  <p>Přesměrovávám na aktuální verzi dokumentace...</p>
+</body>
+</html>

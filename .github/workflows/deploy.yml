@@ -1,0 +1,85 @@
+name: Build and Deploy Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate latest aliases and index.html
+        run: |
+          mkdir -p _site
+          cp -r CNAME 404.html fleetware _site/ 2>/dev/null || true
+
+          # Pro každou kombinaci app/lang/type zkopíruj nejvyšší verzi jako latest.*
+          find _site -mindepth 3 -maxdepth 3 -type d | while read -r dir; do
+            type=$(basename "$dir")
+            ext="html"
+            [ "$type" = "manual" ] && ext="pdf"
+
+            latest_file=$(find "$dir" -maxdepth 1 -name "*.${ext}" ! -name "latest.${ext}" | sort -V | tail -n 1)
+            if [ -n "$latest_file" ]; then
+              cp "$latest_file" "${dir}/latest.${ext}"
+            fi
+          done
+
+          # Vygenerování jednoduchého rozcestníku index.html
+          cat << 'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="cs">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>RADIUM – Dokumentace a Release Notes</title>
+            <style>
+              body { font-family: "Segoe UI", sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #1a2e42; line-height: 1.6; }
+              h1 { border-bottom: 2px solid #205fa9; padding-bottom: 10px; }
+              h2 { margin-top: 28px; color: #205fa9; }
+              ul { list-style: none; padding: 0; }
+              li { padding: 6px 0; border-bottom: 1px solid #eee; }
+              a { color: #205fa9; text-decoration: none; font-weight: 600; }
+              a:hover { text-decoration: underline; }
+              .badge { display: inline-block; padding: 2px 8px; font-size: 0.8em; border-radius: 4px; background: #edf4fc; color: #205fa9; margin-right: 8px; text-transform: uppercase; }
+            </style>
+          </head>
+          <body>
+            <h1>Dokumentace a Release Notes</h1>
+            <ul>
+          EOF
+
+          find _site/fleetware -type f \( -name "*.html" -o -name "*.pdf" \) ! -name "latest.*" | sort -rV | while read -r file; do
+            rel_path="${file#_site/}"
+            echo "    <li><a href=\"/${rel_path}\">${rel_path}</a></li>" >> _site/index.html
+          done
+
+          cat << 'EOF' >> _site/index.html
+            </ul>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
