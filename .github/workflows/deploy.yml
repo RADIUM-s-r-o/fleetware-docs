@@ -21,62 +21,364 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Generate latest aliases and index.html
+      - name: Generate site structure, latest aliases and styled indexes
         run: |
-          mkdir -p _site
-          cp -r CNAME 404.html fleetware _site/ 2>/dev/null || true
+          python3 - << 'PYEOF'
+          import os
+          import re
+          import shutil
+          import subprocess
+          from pathlib import Path
 
-          # Pro každou kombinaci app/lang/type zkopíruj nejvyšší verzi jako latest.*
-          find _site -mindepth 3 -maxdepth 3 -type d | while read -r dir; do
-            type=$(basename "$dir")
-            ext="html"
-            [ "$type" = "manual" ] && ext="pdf"
+          SITE = Path("_site")
+          if SITE.exists():
+              shutil.rmtree(SITE)
+          SITE.mkdir(parents=True)
 
-            latest_file=$(find "$dir" -maxdepth 1 -name "*.${ext}" ! -name "latest.${ext}" | sort -V | tail -n 1)
-            if [ -n "$latest_file" ]; then
-              cp "$latest_file" "${dir}/latest.${ext}"
-            fi
-          done
+          for item in ["CNAME", "404.html", "fleetware"]:
+              p = Path(item)
+              if p.exists():
+                  if p.is_dir():
+                      shutil.copytree(p, SITE / item)
+                  else:
+                      shutil.copy2(p, SITE / item)
 
-          # Vygenerování jednoduchého rozcestníku index.html
-          cat << 'EOF' > _site/index.html
-          <!doctype html>
+          # Extrakce base64 loga z prvního nalezeného HTML RN, ať se nemusí duplikovat do workflow
+          LOGO_DATA = ""
+          for html_file in sorted(Path("fleetware").rglob("*.html")):
+              if html_file.name in ("index.html", "latest.html"):
+                  continue
+              content = html_file.read_text(encoding="utf-8", errors="ignore")
+              m = re.search(r'<img[^>]+class="logo"[^>]+src="(data:image/[^"]+)"', content)
+              if m:
+                  LOGO_DATA = m.group(1)
+                  break
+
+          CSS = """
+            :root {
+              --bg: #f9f9f9;
+              --card: #ffffff;
+              --text: #303030;
+              --muted: #5e5e5e;
+              --line: #dadada;
+              --accent: #205fa9;
+              --accent-2: #4a90e2;
+            }
+            * { box-sizing: border-box; }
+            body {
+              margin: 0;
+              font-family: "Segoe UI Variable", "Segoe UI", "Trebuchet MS", sans-serif;
+              background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+                radial-gradient(circle at 12% 8%, rgba(32, 95, 169, 0.13) 0%, rgba(32, 95, 169, 0) 30%),
+                radial-gradient(circle at 90% 18%, rgba(150, 192, 243, 0.18) 0%, rgba(150, 192, 243, 0) 35%),
+                linear-gradient(160deg, #ffffff 0%, #f1f1f1 100%);
+              color: var(--text);
+              line-height: 1.64;
+              padding: 24px;
+              min-height: 100vh;
+            }
+            .page {
+              max-width: 980px;
+              margin: 0 auto;
+              background: var(--card);
+              border: 1px solid var(--line);
+              border-radius: 20px;
+              box-shadow: 0 12px 30px rgba(15, 39, 60, 0.08);
+              padding: 32px;
+            }
+            .brand {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 16px;
+              margin-bottom: 14px;
+              padding-bottom: 10px;
+              border-bottom: 1px solid #dbe3ec;
+            }
+            .logo-crop {
+              width: min(320px, 100%);
+              height: 84px;
+              overflow: hidden;
+              border-radius: 8px;
+              border: 1px solid #d6e1ec;
+              background: #ffffff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 6px 10px;
+            }
+            .logo { max-height: 100%; max-width: 100%; width: auto; object-fit: contain; }
+            .back-link {
+              color: var(--accent);
+              text-decoration: none;
+              font-weight: 600;
+              font-size: 0.95rem;
+              padding: 6px 12px;
+              border: 1px solid #96c0f3;
+              border-radius: 10px;
+              background: #f3f8fe;
+            }
+            .back-link:hover { background: #e6f0fb; }
+            .hero {
+              background: linear-gradient(140deg, #e6f0fb 0%, #f3f8fe 58%, #ffffff 100%);
+              border: 1px solid #96c0f3;
+              border-radius: 16px;
+              padding: 18px 20px;
+              margin-bottom: 18px;
+            }
+            h1, h2, h3 { margin: 0 0 8px; color: #102437; }
+            h1 { font-size: 2rem; font-weight: 680; line-height: 1.25; }
+            .subtitle { margin: 0; color: var(--muted); font-size: 0.98rem; }
+            .grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 16px;
+              margin-top: 16px;
+            }
+            .card {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 8px;
+              padding: 20px;
+              border: 1px solid #dadada;
+              border-radius: 14px;
+              background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+              text-decoration: none;
+              color: var(--text);
+              transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+            }
+            .card:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 10px 20px rgba(14, 45, 72, 0.12);
+              border-color: #96c0f3;
+            }
+            .card-title { font-size: 1.15rem; font-weight: 700; color: #102437; }
+            .card-desc { font-size: 0.9rem; color: var(--muted); margin: 0; }
+            .flag {
+              width: 56px;
+              height: 38px;
+              border-radius: 6px;
+              border: 1px solid #d6e1ec;
+              overflow: hidden;
+              display: block;
+            }
+            .badge {
+              display: inline-flex;
+              align-items: center;
+              padding: 4px 10px;
+              border-radius: 999px;
+              border: 1px solid #7ea4cf;
+              background: #edf4fc;
+              color: #205fa9;
+              font-size: 0.74rem;
+              font-weight: 700;
+              letter-spacing: 0.06em;
+              text-transform: uppercase;
+            }
+            .file-list {
+              margin: 16px 0 0;
+              padding: 0;
+              list-style: none;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+            }
+            .file-item {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+              padding: 14px 18px;
+              border: 1px solid #dadada;
+              border-radius: 12px;
+              background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+              transition: border-color 160ms ease, box-shadow 160ms ease;
+            }
+            .file-item:hover {
+              border-color: #96c0f3;
+              box-shadow: 0 6px 14px rgba(14, 45, 72, 0.08);
+            }
+            .file-link {
+              color: var(--accent);
+              font-weight: 700;
+              font-size: 1.05rem;
+              text-decoration: none;
+            }
+            .file-link:hover { text-decoration: underline; }
+            .file-date {
+              color: var(--muted);
+              font-size: 0.9rem;
+              white-space: nowrap;
+              font-variant-numeric: tabular-nums;
+            }
+            @media (max-width: 700px) {
+              body { padding: 12px; }
+              .page { padding: 18px; border-radius: 14px; }
+              h1 { font-size: 1.6rem; }
+              .file-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+            }
+          """
+
+          FLAGS = {
+              "cz": '<svg class="flag" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="3" height="2" fill="#d7141a"/><rect width="3" height="1" fill="#fff"/><polygon points="0,0 1.5,1 0,2" fill="#11457e"/></svg>',
+              "sk": '<svg class="flag" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="3" height="2" fill="#ee1c25"/><rect width="3" height="1.333" fill="#0b4ea2"/><rect width="3" height="0.666" fill="#fff"/></svg>',
+              "en": '<svg class="flag" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4" clip-path="url(#s)"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
+          }
+
+          LANG_LABELS = {
+              "cz": ("Čeština", "Dokumentace a Release Notes", "Latest Release Notes", "Nejnovější verze poznámek k vydání", "Latest Manual", "Nejnovější uživatelská příručka", "Release Notes", "Archiv všech poznámek k vydání", "Uživatelská příručka", "Archiv všech verzí manuálu", "Zpět"),
+              "sk": ("Slovenčina", "Dokumentácia a Release Notes", "Latest Release Notes", "Najnovšia verzia poznámok k vydaniu", "Latest Manual", "Najnovšia používateľská príručka", "Release Notes", "Archív všetkých poznámok k vydaniu", "Používateľská príručka", "Archív všetkých verzií manuálu", "Späť"),
+              "en": ("English", "Documentation & Release Notes", "Latest Release Notes", "Newest release notes", "Latest Manual", "Newest user manual", "Release Notes", "Archive of all release notes", "User Manual", "Archive of all user manuals", "Back"),
+          }
+
+          def render_page(title, hero_title, subtitle, body_html, back_url=None, back_text="Zpět"):
+              logo_html = f'<div class="logo-crop"><img class="logo" src="{LOGO_DATA}" alt="Company logo" /></div>' if LOGO_DATA else '<div></div>'
+              back_html = f'<a class="back-link" href="{back_url}">← {back_text}</a>' if back_url else ''
+              return f"""<!doctype html>
           <html lang="cs">
           <head>
             <meta charset="utf-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <title>RADIUM – Dokumentace a Release Notes</title>
-            <style>
-              body { font-family: "Segoe UI", sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #1a2e42; line-height: 1.6; }
-              h1 { border-bottom: 2px solid #205fa9; padding-bottom: 10px; }
-              h2 { margin-top: 28px; color: #205fa9; }
-              ul { list-style: none; padding: 0; }
-              li { padding: 6px 0; border-bottom: 1px solid #eee; }
-              a { color: #205fa9; text-decoration: none; font-weight: 600; }
-              a:hover { text-decoration: underline; }
-              .badge { display: inline-block; padding: 2px 8px; font-size: 0.8em; border-radius: 4px; background: #edf4fc; color: #205fa9; margin-right: 8px; text-transform: uppercase; }
-            </style>
+            <title>{title}</title>
+            <style>{CSS}</style>
           </head>
           <body>
-            <h1>Dokumentace a Release Notes</h1>
-            <ul>
-          EOF
-
-          find _site/fleetware -type f \( -name "*.html" -o -name "*.pdf" \) ! -name "latest.*" | sort -rV | while read -r file; do
-            rel_path="${file#_site/}"
-            echo "    <li><a href=\"/${rel_path}\">${rel_path}</a></li>" >> _site/index.html
-          done
-
-          cat << 'EOF' >> _site/index.html
-            </ul>
+            <main class="page">
+              <div class="brand">{logo_html}{back_html}</div>
+              <header class="hero">
+                <h1>{hero_title}</h1>
+                <p class="subtitle">{subtitle}</p>
+              </header>
+              {body_html}
+            </main>
           </body>
           </html>
-          EOF
+          """
+
+          def version_key(name):
+              nums = re.findall(r'\d+', name)
+              return tuple(int(n) for n in nums) if nums else (0,)
+
+          def git_date(rel_path):
+              try:
+                  out = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%ad", "--date=format:%d.%m.%Y", "--", str(rel_path)],
+                      text=True
+                  ).strip()
+                  return out if out else "–"
+              except Exception:
+                  return "–"
+
+          # 1. Hlavní rozcestník /index.html s vlaječkami
+          lang_cards = []
+          for lang in ["cz", "sk", "en"]:
+              label, sub, *_ = LANG_LABELS[lang]
+              lang_cards.append(f"""
+                <a class="card" href="/fleetware/{lang}/">
+                  {FLAGS[lang]}
+                  <span class="card-title">{label}</span>
+                  <p class="card-desc">{sub}</p>
+                </a>
+              """)
+          (SITE / "index.html").write_text(
+              render_page(
+                  "Fleetware DOCs",
+                  "Fleetware DOCs",
+                  "Vyberte jazyk dokumentace / Select language",
+                  f'<section class="grid">{"".join(lang_cards)}</section>'
+              ),
+              encoding="utf-8"
+          )
+
+          # 2. Jazykové stránky a výpisy složek rn/ a manual/
+          for lang in ["cz", "sk", "en"]:
+              lang_dir = SITE / "fleetware" / lang
+              lang_dir.mkdir(parents=True, exist_ok=True)
+              label, sub, lrn_t, lrn_d, lman_t, lman_d, rn_t, rn_d, man_t, man_d, back_t = LANG_LABELS[lang]
+
+              has_latest = {}
+              for ftype, ext in [("rn", "html"), ("manual", "pdf")]:
+                  fdir = lang_dir / ftype
+                  fdir.mkdir(parents=True, exist_ok=True)
+
+                  files = [
+                      f for f in fdir.iterdir()
+                      if f.is_file() and f.suffix.lower() == f".{ext}" and f.name not in (f"latest.{ext}", "index.html")
+                  ]
+                  files.sort(key=lambda f: version_key(f.stem), reverse=True)
+
+                  if files:
+                      shutil.copy2(files[0], fdir / f"latest.{ext}")
+                      has_latest[ftype] = True
+                  else:
+                      has_latest[ftype] = False
+
+                  # Generování index.html uvnitř složky rn/ nebo manual/
+                  items_html = []
+                  for f in files:
+                      ver = f.stem
+                      if ftype == "rn":
+                          display_name = f"Release notes {ver}"
+                      else:
+                          display_name = ("Uživatelská příručka " if lang == "cz" else "Používateľská príručka " if lang == "sk" else "User Manual ") + ver
+                      rel_git = Path("fleetware") / lang / ftype / f.name
+                      fdate = git_date(rel_git)
+                      items_html.append(f"""
+                        <li class="file-item">
+                          <a class="file-link" href="/fleetware/{lang}/{ftype}/{f.name}">{display_name}</a>
+                          <span class="file-date">{fdate}</span>
+                        </li>
+                      """)
+
+                  if not items_html:
+                      list_html = '<p class="subtitle">Zatím zde nejsou žádné dokumenty.</p>'
+                  else:
+                      list_html = f'<ul class="file-list">{"".join(items_html)}</ul>'
+
+                  folder_title = rn_t if ftype == "rn" else man_t
+                  folder_sub = rn_d if ftype == "rn" else man_d
+                  (fdir / "index.html").write_text(
+                      render_page(
+                          f"Fleetware DOCs – {folder_title} ({lang.upper()})",
+                          f"{folder_title} ({lang.upper()})",
+                          folder_sub,
+                          list_html,
+                          back_url=f"/fleetware/{lang}/",
+                          back_text=back_t
+                      ),
+                      encoding="utf-8"
+                  )
+
+              # Stránka pod vlaječkou: /fleetware/{lang}/index.html
+              lang_grid = []
+              if has_latest["rn"]:
+                  lang_grid.append(f'<a class="card" href="/fleetware/{lang}/rn/latest.html"><span class="badge">Latest</span><span class="card-title">{lrn_t}</span><p class="card-desc">{lrn_d}</p></a>')
+              if has_latest["manual"]:
+                  lang_grid.append(f'<a class="card" href="/fleetware/{lang}/manual/latest.pdf"><span class="badge">Latest</span><span class="card-title">{lman_t}</span><p class="card-desc">{lman_d}</p></a>')
+              lang_grid.append(f'<a class="card" href="/fleetware/{lang}/rn/"><span class="badge">Složka</span><span class="card-title">{rn_t}</span><p class="card-desc">{rn_d}</p></a>')
+              lang_grid.append(f'<a class="card" href="/fleetware/{lang}/manual/"><span class="badge">Složka</span><span class="card-title">{man_t}</span><p class="card-desc">{man_d}</p></a>')
+
+              (lang_dir / "index.html").write_text(
+                  render_page(
+                      f"Fleetware DOCs – {label}",
+                      f"Fleetware DOCs – {label}",
+                      sub,
+                      f'<section class="grid">{"".join(lang_grid)}</section>',
+                      back_url="/",
+                      back_text=back_t
+                  ),
+                  encoding="utf-8"
+              )
+          PYEOF
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
